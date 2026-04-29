@@ -28,6 +28,24 @@ const getGallery = async (req, res) => {
   }
 };
 
+const getImages = async (req, res) => {
+  try {
+    const media = await Media.find({ type: "image" }).sort({ uploadedAt: -1 });
+    res.json(media);
+  } catch (err) {
+    res.status(500).json({ message: "Fetch images failed", error: err });
+  }
+};
+
+const getVideos = async (req, res) => {
+  try {
+    const media = await Media.find({ type: "video/mp4" }).sort({ uploadedAt: -1 });
+    res.json(media);
+  } catch (err) {
+    res.status(500).json({ message: "Fetch videos failed", error: err });
+  }
+};
+
 const deleteMedia = async (req, res) => {
   try {
     const media = await Media.findById(req.params.id);
@@ -41,4 +59,4 @@ const deleteMedia = async (req, res) => {
   }
 };
 
-module.exports = { uploadMedia, getGallery, deleteMedia };
+module.exports = { uploadMedia, getGallery, getImages, getVideos, deleteMedia };

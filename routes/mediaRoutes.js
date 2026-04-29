@@ -4,6 +4,8 @@ const { storage } = require("../config/cloudinaryConfig");
 const {
   uploadMedia,
   getGallery,
+  getImages,
+  getVideos,
   deleteMedia,
 } = require("../controllers/mediaController");
 const authMiddleware = require("../middleware/authMiddleware");
@@ -23,6 +25,8 @@ router.get("/", authMiddleware, (req, res) => {
 router.post("/upload", authMiddleware,adminMiddleware, upload.single("file"), uploadMedia);
 
 router.get("/getmedia", authMiddleware, getGallery);
+router.get("/images", authMiddleware, getImages);
+router.get("/videos", authMiddleware, getVideos);
 router.delete("/delete/:id", authMiddleware, deleteMedia);
 
 // Example of a protected route
